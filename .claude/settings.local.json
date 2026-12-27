@@ -8,8 +8,9 @@
       "Edit(*.yyp)"
     ]
   },
-  "enabledMcpjsonServers": [
+  "enabledMcpjsonServers": [],
+  "enableAllProjectMcpServers": false,
+  "disabledMcpjsonServers": [
     "gamemaker-mcp"
-  ],
-  "enableAllProjectMcpServers": true
+  ]
 }
