@@ -36,7 +36,7 @@ for(var _i = 0; _i < _arraySize; _i++) {
     }
 }
 
-if(string_starts_with(_found.busName, $"{__AUDIOENGINE_PREFIX_SPATIALIZED_GAME}-")) {
+if(string_starts_with(_found.busName, $"{__AUDIOENGINE_PREFIX_SPATIALIZED_GAME}-") && !__AEBusInUse(_found.busName)) {
     __AEBusClear(_found.busName);
 }
 

@@ -71,6 +71,14 @@ function __AESystemUniqueId() {
     return counter;
 }
 
+/// @desc Check if a sound still exists
+/// @param {Id.Sound,Asset.GMSound} _ref Sound reference
+/// @private
+/// @return {Bool} Flag is sound is alive
+function __AESystemSoundIsAlive(_ref) {
+    return audio_is_playing(_ref) || audio_is_paused(_ref);
+}
+
 /// @desc Filter and return all the sounds from a category
 /// @private
 /// @param {String} _type Type of bus
@@ -81,15 +89,16 @@ function __AESystemFilterSoundByTypeAndCategory(_type, _category = undefined) {
 
     var _playingLength = array_length(_system.playing);
 
-    var _term = is_undefined(_category) ? $"{_type}-" : $"{_type}-{_category}"
-
     var _filtered = [];
 
     for(var _i = 0; _i < _playingLength; _i++) {
         var _playing = _system.playing[_i];
+		
+		var _match = is_undefined(_category)
+			? string_starts_with(_playing.busName, $"{_type}-")
+			: _playing.busName == $"{_type}-{_category}";		
 
-        // Feather ignore once GM1041
-        if(string_starts_with(_playing.busName, _term) ) {
+        if(_match) {
             array_push(_filtered, _playing)
         }
     }

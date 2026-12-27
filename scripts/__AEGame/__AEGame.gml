@@ -2,6 +2,7 @@
 /// @private
 /// @param {Enum.AE_GAME_SOUND} _gameSoundInstance Sound key
 /// @param {Enum.AE_CATEGORIES,Real} _id Id for the category or position
+/// @param {String} _spatialKey spatial key to avoid bus collision
 /// @param {Real} _x X position
 /// @param {Real} _y Y position
 /// @param {Real} _z Z position
@@ -9,7 +10,7 @@
 /// @param {Real} _pitchOffset Pitch offset
 /// @param {Array<Struct.AudioEffect>} _effects Audio effects to apply
 /// @return {Struct.__AESystemPlaying,Undefined} Sound reference
-function __AEGamePlay(_gameSoundInstance, _id, _x, _y, _z, _volumeOffset, _pitchOffset, _effects) {
+function __AEGamePlay(_gameSoundInstance, _id, _spatialKey, _x, _y, _z, _volumeOffset, _pitchOffset, _effects) {
     static _system = __AudioEngineSystem();
 
     // Feather ignore once GM1041 The enum value is correct
@@ -21,15 +22,11 @@ function __AEGamePlay(_gameSoundInstance, _id, _x, _y, _z, _volumeOffset, _pitch
         __AELogError($"Invalid game sound id: {_gameSoundInstance}");
         return;
     }
-
-    var _busType = __AUDIOENGINE_PREFIX_STATIC_GAME;
-
-    if(_newSound.spatialized) {
-        _busType = __AUDIOENGINE_PREFIX_SPATIALIZED_GAME
-    }
-
-    var _busName = $"{_busType}-{_id}"
-    var _bus = __AEBusGet(_busType, _id, _newSound.cleanOnRoomEnd);
+	
+	var _busType = _newSound.spatialized ? __AUDIOENGINE_PREFIX_SPATIALIZED_GAME : __AUDIOENGINE_PREFIX_STATIC_GAME;
+	var _busKey  = _newSound.spatialized ? _spatialKey : _id;
+    var _busName = $"{_busType}-{_busKey}"
+    var _bus = __AEBusGet(_busType, _busKey, _newSound.cleanOnRoomEnd);
 
     if(_newSound.spatialized) {
         audio_emitter_position(_bus.emitter, _x, _y, _z);
@@ -54,13 +51,26 @@ function __AEGamePlay(_gameSoundInstance, _id, _x, _y, _z, _volumeOffset, _pitch
 /// @param {Struct.__AESystemLibrarySoundArray} _newSound Sound to play
 /// @param {Struct.__AEBus} _bus Bus to play the sound on
 /// @param {String} _prefix Bus prefix
-/// @return {Struct.__AESystemPlaying} Sound reference
+/// @return {Struct.__AESystemPlaying,Undefined} Sound reference
 function __AEGamePlayMulti(_volumeOffset, _pitchOffset, _newSound, _bus, _prefix) {
     static _system = __AudioEngineSystem();
 
     var _index = irandom_range(0, array_length(_newSound.assets) - 1);
     var _selectedAsset = _newSound.assets[_index];
     var _sound = __AEStreamReturnAsset(_selectedAsset);
+	
+	if(!audio_exists(_sound)) {
+	    // Feather ignore once GM1019 Ignore invalid type error
+	    __AELogError(_selectedAsset.asset, "cannot be played (invalid asset or stream)");
+		
+		if(_newSound.spatialized && !__AEBusInUse(_prefix)) {
+			__AEBusClear(_prefix);
+		}
+		
+		//__AEStreamReleaseIfUnused(_selectedAsset, _sound);		
+		
+	    return;
+	}
 
     // Feather ignore once GM1041 The enum value is correct
     var _volume = __AEGameResolveVolume(_bus.category, _newSound, _bus)
@@ -69,6 +79,17 @@ function __AEGamePlayMulti(_volumeOffset, _pitchOffset, _newSound, _bus, _prefix
 
     var _playing = new __AESystemPlaying(_selectedAsset.asset, _ref, _prefix, _newSound.spatialized, _newSound.volume);
 
+	if(!__AESystemSoundIsAlive(_playing.ref)) {
+		// The sound fail to start : early return here
+		if(_newSound.spatialized && !__AEBusInUse(_prefix)) {
+			__AEBusClear(_prefix);
+		}
+		
+		__AEStreamReleaseIfUnused(_selectedAsset, _sound);
+		
+		return;
+	}
+	
     _system.playingMap[$ _ref] = _playing;
     array_push(_system.playing, _playing);
 
@@ -83,11 +104,24 @@ function __AEGamePlayMulti(_volumeOffset, _pitchOffset, _newSound, _bus, _prefix
 /// @param {Struct.__AESystemLibrarySound} _newSound Sound to play
 /// @param {Struct.__AEBus} _bus Bus to play the sound on
 /// @param {String} _prefix Bus prefix
-/// @return {Struct.__AESystemPlaying} Sound reference
+/// @return {Struct.__AESystemPlaying,Undefined} Sound reference
 function __AEGamePlaySingle(_volumeOffset, _pitchOffset, _newSound, _bus, _prefix) {
     static _system = __AudioEngineSystem();
 
     var _sound = __AEStreamReturnAsset(_newSound);
+	
+	if(!audio_exists(_sound)) {
+	    // Feather ignore once GM1019 Ignore invalid type error
+	    __AELogError(_newSound.asset, "cannot be played (invalid asset or stream)");
+		
+		if(_newSound.spatialized && !__AEBusInUse(_prefix)) {
+			__AEBusClear(_prefix);
+		}
+		
+		//__AEStreamReleaseIfUnused(_newSound, _sound);		
+		
+	    return;
+	}	
 
     // Feather ignore once GM1041 The enum value is correct
     var _volume = __AEGameResolveVolume(_bus.category, _newSound, _bus)
@@ -95,6 +129,17 @@ function __AEGamePlaySingle(_volumeOffset, _pitchOffset, _newSound, _bus, _prefi
     var _ref = __AEGamePlaySound(_sound, _bus, _newSound.loop, _volume, _newSound.pitch, _newSound.volumeVariance, _newSound.pitchVariance, _volumeOffset, _pitchOffset, _newSound.priority);
 
     var _playing = new __AESystemPlaying(_newSound.asset, _ref, _prefix, _newSound.spatialized, _newSound.volume);
+
+	if(!__AESystemSoundIsAlive(_playing.ref)) {
+		// The sound fail to start : early return here
+		if(_newSound.spatialized && !__AEBusInUse(_prefix)) {
+			__AEBusClear(_prefix);
+		}
+		
+		__AEStreamReleaseIfUnused(_newSound, _sound);
+		
+		return;
+	}
 
     _system.playingMap[$ _ref] = _playing;
     array_push(_system.playing, _playing);
@@ -116,7 +161,7 @@ function __AEGamePlaySingle(_volumeOffset, _pitchOffset, _newSound, _bus, _prefi
 /// @param {Real} _priority Sound priority
 /// @return {Id.Sound} Sound reference
 function __AEGamePlaySound(_sound, _bus, _loop, _volume, _pitch, _volumeVariance, _pitchVariance, _volumeOffset, _pitchOffset, _priority) {
-    var _baseVolume = _volume;
+	var _baseVolume = _volume;
     var _basePitch = _pitch;
 
     if(_volumeVariance > 0) {
@@ -129,6 +174,9 @@ function __AEGamePlaySound(_sound, _bus, _loop, _volume, _pitch, _volumeVariance
 
     _baseVolume += _volumeOffset;
     _basePitch += _pitchOffset;
+	
+    _baseVolume = max(0, _baseVolume);
+    _basePitch = max(0.01, _basePitch);	
 
     return audio_play_sound_on(_bus.emitter, _sound, _loop, _priority, _baseVolume, 0, _basePitch);
 }
@@ -182,7 +230,9 @@ function __AEGameUpdateStaticVolume(_category, _bus) {
         // Feather ignore once GM1041 The enum value is correct
         var _volume = __AEGameResolveStaticVolume(_category, _currentSound, _bus);
 
-        audio_sound_gain(_currentSound.ref, _volume, 0);
+		if(__AESystemSoundIsAlive(_currentSound.ref)) {
+			audio_sound_gain(_currentSound.ref, _volume, 0);
+		}
 
     }
 }
@@ -201,7 +251,9 @@ function __AEGameUpdateSpatializedVolume(_category, _bus) {
         // Feather ignore once GM1041 The enum value is correct
         var _volume = __AEGameResolveSpatializedVolume(_category, _currentSound, _bus);
 
-        audio_sound_gain(_currentSound.ref, _volume, 0);
+		if(__AESystemSoundIsAlive(_currentSound.ref)) {
+			audio_sound_gain(_currentSound.ref, _volume, 0);
+		}
 
     }
 }

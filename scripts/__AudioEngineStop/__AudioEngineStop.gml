@@ -3,7 +3,9 @@
 /// @param {Struct.__AESystemPlaying} _sound Sound playing
 /// @return {Undefined}
 function __AEStop(_sound) {
-    audio_stop_sound(_sound.ref);
+    if(__AESystemSoundIsAlive(_sound.ref))  {
+		audio_stop_sound(_sound.ref);
+	}
 }
 
 /// @desc Stop a sound by ref

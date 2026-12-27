@@ -33,13 +33,19 @@ function __AEUIPlay(_uiSoundInstance, _category, _volumeOffset, _pitchOffset) {
 /// @param {Real} _pitchOffset Pitch offset
 /// @param {Struct.__AESystemLibrarySoundArray} _newSound Sound to play
 /// @param {Struct.__AEBus} _bus Bus to play the sound on
-/// @return {Struct.__AESystemPlaying} Sound reference
+/// @return {Struct.__AESystemPlaying,Undefined} Sound reference
 function __AEUIPlayMulti(_volumeOffset, _pitchOffset, _newSound, _bus) {
     static _system = __AudioEngineSystem();
 
     var _index = irandom_range(0, array_length(_newSound.assets) - 1);
     var _selectedAsset = _newSound.assets[_index];
     var _sound = __AEStreamReturnAsset(_selectedAsset);
+	
+	if(!audio_exists(_sound)) {
+	    // Feather ignore once GM1019 Ignore invalid type error
+	    __AELogError(_selectedAsset.asset, "cannot be played (invalid asset or stream)");
+	    return;
+	}
 
     // Feather ignore once GM1041 The enum value is correct
     var _volume = __AEUIResolveVolume(_bus.category, _newSound, _bus)
@@ -47,6 +53,14 @@ function __AEUIPlayMulti(_volumeOffset, _pitchOffset, _newSound, _bus) {
     var _ref = __AEUIPlaySound(_sound, _bus, _volume, _newSound.pitch, _newSound.volumeVariance, _newSound.pitchVariance, _volumeOffset, _pitchOffset, _newSound.priority);
 
     var _playing = new __AESystemPlaying(_selectedAsset.asset, _ref, $"{__AUDIOENGINE_PREFIX_UI}-{_bus.category}", false, _newSound.volume);
+
+	if(!__AESystemSoundIsAlive(_playing.ref)) {
+		// The sound fail to start : early return here
+		
+		__AEStreamReleaseIfUnused(_selectedAsset, _sound);
+		
+		return;
+	}
 
     _system.playingMap[$ _ref] = _playing;
     array_push(_system.playing, _playing);
@@ -60,11 +74,17 @@ function __AEUIPlayMulti(_volumeOffset, _pitchOffset, _newSound, _bus) {
 /// @param {Real} _pitchOffset Pitch offset
 /// @param {Struct.__AESystemLibrarySound} _newSound Sound to play
 /// @param {Struct.__AEBus} _bus Bus to play the sound on
-/// @return {Struct.__AESystemPlaying} Sound reference
+/// @return {Struct.__AESystemPlaying,Undefined} Sound reference
 function __AEUIPlaySingle(_volumeOffset, _pitchOffset, _newSound, _bus) {
     static _system = __AudioEngineSystem();
 
     var _sound = __AEStreamReturnAsset(_newSound);
+	
+	if(!audio_exists(_sound)) {
+	    // Feather ignore once GM1019 Ignore invalid type error
+	    __AELogError(_newSound.asset, "cannot be played (invalid asset or stream)");
+	    return;
+	}
 
     // Feather ignore once GM1041 The enum value is correct
     var _volume = __AEUIResolveVolume(_bus.category, _newSound, _bus)
@@ -72,6 +92,14 @@ function __AEUIPlaySingle(_volumeOffset, _pitchOffset, _newSound, _bus) {
     var _ref = __AEUIPlaySound(_sound, _bus, _volume, _newSound.pitch, _newSound.volumeVariance, _newSound.pitchVariance, _volumeOffset, _pitchOffset, _newSound.priority);
 
     var _playing = new __AESystemPlaying(_newSound.asset, _ref, $"{__AUDIOENGINE_PREFIX_UI}-{_bus.category}", false, _newSound.volume);
+
+	if(!__AESystemSoundIsAlive(_playing.ref)) {
+		// The sound fail to start : early return here
+		
+		__AEStreamReleaseIfUnused(_newSound, _sound);
+		
+		return;
+	}
 
     _system.playingMap[$ _ref] = _playing;
     array_push(_system.playing, _playing);
@@ -106,6 +134,9 @@ function __AEUIPlaySound(_sound, _bus, _volume, _pitch, _volumeVariance, _pitchV
 
     _baseVolume += _volumeOffset;
     _basePitch += _pitchOffset;
+	
+    _baseVolume = max(0, _baseVolume);
+    _basePitch = max(0.01, _basePitch);		
 
     return audio_play_sound_on(_bus.emitter, _sound, false, _priority, _baseVolume, 0, _basePitch);
 }
@@ -135,7 +166,9 @@ function __AEUIUpdateVolume(_category, _bus) {
         // Feather ignore once GM1041 The enum value is correct
         var _volume = __AEUIResolveVolume(_category, _currentSound, _bus);
 
-        audio_sound_gain(_currentSound.ref, _volume, 0);
+		if(__AESystemSoundIsAlive(_currentSound.ref)) {
+			audio_sound_gain(_currentSound.ref, _volume, 0);
+		}
 
     }
 }

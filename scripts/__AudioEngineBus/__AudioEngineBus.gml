@@ -320,3 +320,19 @@ function __AEBusCheckEffectValid(_effect) {
         return false;
     }
 }
+
+/// @desc Check if a bus is still used by a playing sound
+/// @private
+/// @param {String} _busName Bus name
+/// @return {Bool} True if at least one playing sound uses the bus
+function __AEBusInUse(_busName) {
+    static _system = __AudioEngineSystem();
+
+    for(var _i = 0; _i < array_length(_system.playing); _i++) {
+        if(_system.playing[_i].busName == _busName) {
+            return true;
+        }
+    }
+
+    return false;
+}

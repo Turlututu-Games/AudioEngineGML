@@ -37,11 +37,15 @@ function __AEMusicStop(_category) {
             for(var _i = 0; _i < array_length(_currentMusic.tracks); _i++) {
                 var _track = _currentMusic.tracks[_i];
 
-                audio_stop_sound(_track.asset);
+				if(__AESystemSoundIsAlive(_track.ref)) {
+					audio_stop_sound(_track.ref);
+				}
 
             }
         } else {
-            audio_stop_sound(_currentMusic.tracks[0].asset);
+			if(__AESystemSoundIsAlive(_currentMusic.tracks[0].ref)) {
+				audio_stop_sound(_currentMusic.tracks[0].ref);
+			}
 
         }
     }
@@ -59,14 +63,17 @@ function __AEMusicStopCrossfaded(_crossfadedSounds) {
     for(var _i = 0; _i < array_length(_crossfadedSounds); _i++) {
         var _item = _crossfadedSounds[_i];
         var _sound = _item.ref;
+		
+		if(__AESystemSoundIsAlive(_sound)) {
 
-        var _volume = audio_sound_get_gain(_sound);
+	        var _volume = audio_sound_get_gain(_sound);
 
-        if(_volume == 0) {
-            audio_stop_sound(_sound);
-        } else {
-            array_push(_unfaded, _item);
-        }
+	        if(_volume == 0) {
+	            audio_stop_sound(_sound);
+	        } else {
+	            array_push(_unfaded, _item);
+	        }
+		}
     }
 
     return _unfaded;
@@ -88,12 +95,15 @@ function __AEMusicStopWithFade(_category, _fade) {
             if(_currentMusic.multi) {
                 for(var _i = 0; _i < array_length(_currentMusic.tracks); _i++) {
                     var _track = _currentMusic.tracks[_i];
-
-                    audio_sound_gain(_track.ref, 0, _fade);
-                    array_push(crossfadedMusic, new __AEMusicCrossfaded(_track.ref, _category));
+					
+					if(__AESystemSoundIsAlive(_track.ref)) {
+						audio_sound_gain(_track.ref, 0, _fade);
+						array_push(crossfadedMusic, new __AEMusicCrossfaded(_track.ref, _category));
+					}
 
                 }
-            } else {
+            } else if(__AESystemSoundIsAlive(_currentMusic.tracks[0].ref)) {
+				
                 audio_sound_gain(_currentMusic.tracks[0].ref, 0, _fade);
                 array_push(crossfadedMusic, new __AEMusicCrossfaded(_currentMusic.tracks[0].ref, _category));
             }
@@ -170,10 +180,26 @@ function __AEMusicPlayMultiTrackWithFade(_musicInstance, _category, _fade, _prev
         var _volume = __AEMusicResolveVolume(_category, _music, _bus)
 
         var _musicAsset = __AEStreamReturnAsset(_music);
+		
+		if(!audio_exists(_musicAsset)) {
+		    // Feather ignore once GM1019 Ignore invalid type error
+		    __AELogError(_music.asset, "cannot be played (invalid asset or stream)");
+
+		    continue;
+		}			
 
         var _ref = audio_play_sound_on(_bus.emitter, _musicAsset, true, _newMusic.priority);
 
         var _playing = new __AESystemPlaying(_music.asset, _ref, $"{__AUDIOENGINE_PREFIX_MUSIC}-{_category}", false, _music.volume);
+		
+		if(!__AESystemSoundIsAlive(_playing.ref)) {
+			// The sound fail to start : early return here
+			
+			 __AEStreamReleaseIfUnused(_music, _musicAsset);
+			 
+			continue;
+		}
+		
         _system.playingMap[$ _ref] = _playing;
         array_push(_system.playing, _playing);
 
@@ -192,8 +218,12 @@ function __AEMusicPlayMultiTrackWithFade(_musicInstance, _category, _fade, _prev
             }
         }
     }
-
-    _system.currentMusics[$ _category] = _currentMusic;
+	
+	if(array_length(_currentMusic.tracks) == 0) {
+		__AEMusicResetCurrentMusic(_category);	
+	} else {
+		_system.currentMusics[$ _category] = _currentMusic;
+	}
 }
 
 /// @desc Play single-track music with fade-in
@@ -208,8 +238,22 @@ function __AEMusicPlaySingleTrackWithFade(_musicInstance, _category, _fade, _new
     static _system = __AudioEngineSystem();
 
     var _music = __AEStreamReturnAsset(_newMusic);
+	
+	if(!audio_exists(_music)) {
+	    // Feather ignore once GM1019 Ignore invalid type error
+	    __AELogError(_newMusic.asset, "cannot be played (invalid asset or stream)");
+		__AEMusicResetCurrentMusic(_category);
+	    return;
+	}	
 
     var _ref = audio_play_sound_on(_bus.emitter, _music, true, _newMusic.priority);
+	
+	if(!__AESystemSoundIsAlive(_ref)) {
+		// The sound fail to start : early return here
+		__AEMusicResetCurrentMusic(_category);
+		__AEStreamReleaseIfUnused(_newMusic, _music);
+		return;
+	}
 
     // Feather ignore once GM1041
     var _volume = __AEMusicResolveVolume(_category, _newMusic, _bus)
@@ -222,6 +266,7 @@ function __AEMusicPlaySingleTrackWithFade(_musicInstance, _category, _fade, _new
     }
 
     var _playing = new __AESystemPlaying(_newMusic.asset, _ref, $"{__AUDIOENGINE_PREFIX_MUSIC}-{_category}", false, _newMusic.volume);
+	
     _system.playingMap[$ _ref] = _playing;
     array_push(_system.playing, _playing);
 
@@ -303,14 +348,17 @@ function __AEMusicUpdateVolume(_category, _bus) {
 
     for(var _i = 0; _i < array_length(_currentMusic.tracks); _i++) {
         var _track = _currentMusic.tracks[_i];
-        // Feather ignore once GM1041
-        var _volume = __AEMusicResolveVolume(_category, _track, _bus);
+		
+		if(__AESystemSoundIsAlive(_track.ref)) {
+	        // Feather ignore once GM1041
+	        var _volume = __AEMusicResolveVolume(_category, _track, _bus);
 
-        if(array_get_index(_currentMusic.moods, _track.mood) == -1) {
-            audio_sound_gain(_track.ref, 0, 0);
-        } else {
-            audio_sound_gain(_track.ref, _volume, 0);
-        }
+	        if(array_get_index(_currentMusic.moods, _track.mood) == -1) {
+	            audio_sound_gain(_track.ref, 0, 0);
+	        } else {
+	            audio_sound_gain(_track.ref, _volume, 0);
+	        }
+		}
 
     }
 }

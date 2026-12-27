@@ -3,7 +3,7 @@
 /// @param {Struct.__AESystemPlaying} _sound Sound playing
 /// @return {Undefined}
 function __AEPause(_sound) {
-    if(!audio_is_paused(_sound.ref)) {
+    if(__AESystemSoundIsAlive(_sound.ref) && !audio_is_paused(_sound.ref)) {
         audio_pause_sound(_sound.ref);
     }
 }
@@ -32,7 +32,7 @@ function __AEPauseByRef(_ref) {
 /// @param {Struct.__AESystemPlaying} _sound Sound playing
 /// @return {Undefined}
 function __AEResume(_sound) {
-    if(audio_is_paused(_sound.ref)) {
+    if(__AESystemSoundIsAlive(_sound.ref) && audio_is_paused(_sound.ref)) {
         audio_resume_sound(_sound.ref);
     }
 }

@@ -188,8 +188,8 @@ function AudioEngineDefineUISound(_uiSoundIndex, _asset, _options = {}){
         { name: "priority", type: OptionCheckType.Real, minValue: 0, maxValue: 100 },
         { name: "volume", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
         { name: "volumeVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitch", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitchVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 }
+        { name: "pitch", type: OptionCheckType.Real, minValue: 0 },
+        { name: "pitchVariance", type: OptionCheckType.Real, minValue: 0 }
     ])) {
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogError(_options, "is not valid");
@@ -245,8 +245,8 @@ function AudioEngineDefineUISoundArray(_uiSoundIndex, _assets, _options = {}) {
         { name: "priority", type: OptionCheckType.Real, minValue: 0, maxValue: 100 },
         { name: "volume", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
         { name: "volumeVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitch", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitchVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 }
+        { name: "pitch", type: OptionCheckType.Real, minValue: 0 },
+        { name: "pitchVariance", type: OptionCheckType.Real, minValue: 0 }
     ])) {
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogError(_options, "is not valid");
@@ -334,8 +334,8 @@ function AudioEngineDefineGameSound(_gameSoundIndex, _asset, _options = {}){
         { name: "priority", type: OptionCheckType.Real, minValue: 0, maxValue: 100 },
         { name: "volume", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
         { name: "volumeVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitch", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitchVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
+        { name: "pitch", type: OptionCheckType.Real, minValue: 0 },
+        { name: "pitchVariance", type: OptionCheckType.Real, minValue: 0 },
         { name: "spatialized", type: OptionCheckType.Boolean },
         { name: "loop", type: OptionCheckType.Boolean },
         { name: "cleanOnRoomEnd", type: OptionCheckType.Boolean }
@@ -397,8 +397,8 @@ function AudioEngineDefineGameSoundArray(_gameSoundIndex, _assets, _options = {}
         { name: "priority", type: OptionCheckType.Real, minValue: 0, maxValue: 100 },
         { name: "volume", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
         { name: "volumeVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitch", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitchVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
+        { name: "pitch", type: OptionCheckType.Real, minValue: 0 },
+        { name: "pitchVariance", type: OptionCheckType.Real, minValue: 0 },
         { name: "spatialized", type: OptionCheckType.Boolean },
         { name: "loop", type: OptionCheckType.Boolean },
         { name: "cleanOnRoomEnd", type: OptionCheckType.Boolean }
@@ -512,11 +512,11 @@ function __AEDefineCheckOptionsValid(_options, _list) {
                             _errors = true;
                             __AELogWarning(_optionKey, "is not a valid real value");
                         }
-                        if(_option < _foundOption.minValue) {
+                        if(_foundOption[$ "minValue"] != undefined && _option < _foundOption.minValue) {
                             _errors = true;
                             __AELogWarning(_optionKey, "is less than minimum value of", _foundOption.minValue);
                         }
-                        if(_option > _foundOption.maxValue) {
+                        if(_foundOption[$ "maxValue"] != undefined && _option > _foundOption.maxValue) {
                             _errors = true;
                             __AELogWarning(_optionKey, "is greater than maximum value of", _foundOption.maxValue);
                         }
@@ -572,16 +572,14 @@ function __AEDefineCheckAssetValid(_asset) {
         }
 
         if(audio_get_type(_asset) != 0) {
-
-            audio_destroy_stream(_asset);
-
             // Feather ignore once GM1019 Ignore invalid type error
             __AELogWarning(_asset, "is not a audio asset");
             return false;
         }
-
+		
         return true;
     } catch(_exception) {
+				
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogWarning(_asset, "Asset validation failed:", _exception.message);
 
@@ -595,7 +593,7 @@ function __AEDefineCheckAssetValid(_asset) {
 /// @return {Bool} True if valid, false otherwise
 function __AEDefineCheckAssetStreamValid(_asset) {
 
-    var _cleanupStream;
+    var _cleanupStream = undefined;
 
     try {
 
@@ -613,16 +611,12 @@ function __AEDefineCheckAssetStreamValid(_asset) {
 
         if(!is_handle(_cleanupStream)) {
 
-            audio_destroy_stream(_cleanupStream);
-
             // Feather ignore once GM1019 Ignore invalid type error
             __AELogWarning(_asset, "stream is not a handle");
             return false;
         }
 
         if(!audio_exists(_cleanupStream)) {
-
-            audio_destroy_stream(_cleanupStream);
 
             // Feather ignore once GM1019 Ignore invalid type error
             __AELogWarning(_asset, "stream is not a audio asset");
@@ -643,9 +637,9 @@ function __AEDefineCheckAssetStreamValid(_asset) {
         return true;
     } catch(_exception) {
 
-        if(_cleanupStream != undefined) {
-            audio_destroy_stream(_cleanupStream);
-        }
+		if(is_handle(_cleanupStream) && audio_exists(_cleanupStream)) {
+		    audio_destroy_stream(_cleanupStream);
+		}
 
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogWarning(_asset, "Stream Asset validation failed:", _exception.message);
