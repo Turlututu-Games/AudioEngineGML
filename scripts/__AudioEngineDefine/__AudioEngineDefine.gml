@@ -508,9 +508,9 @@ function __AEDefineCheckOptionsValid(_options, _list) {
                         }
                         break;
                     case OptionCheckType.Real:
-                        if(!is_real(_option)) {
+                        if(!is_numeric(_option)) {
                             _errors = true;
-                            __AELogWarning(_optionKey, "is not a valid real value");
+                            __AELogWarning(_optionKey, "is not a valid numeric value");
                         }
                         if(_foundOption[$ "minValue"] != undefined && _option < _foundOption.minValue) {
                             _errors = true;

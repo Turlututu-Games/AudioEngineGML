@@ -62,7 +62,7 @@ function __AEUIPlayMulti(_volumeOffset, _pitchOffset, _newSound, _bus) {
 		return;
 	}
 
-    _system.playingMap[$ _ref] = _playing;
+    _system.playingMap[$ string(_ref)] = _playing;
     array_push(_system.playing, _playing);
 
     return _playing;
@@ -101,7 +101,7 @@ function __AEUIPlaySingle(_volumeOffset, _pitchOffset, _newSound, _bus) {
 		return;
 	}
 
-    _system.playingMap[$ _ref] = _playing;
+    _system.playingMap[$ string(_ref)] = _playing;
     array_push(_system.playing, _playing);
 
     return _playing;

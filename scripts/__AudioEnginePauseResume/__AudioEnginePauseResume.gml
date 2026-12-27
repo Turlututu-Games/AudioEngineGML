@@ -14,15 +14,18 @@ function __AEPause(_sound) {
 /// @return {Undefined}
 function __AEPauseByRef(_ref) {
 
-    // If it's a real value, it means we receive the Id.Sound instead of Played reference
-    if(is_real(_ref)) {
-        var _sound = __AESystemFindSound(_ref);
+    if(is_undefined(_ref)) {
+        return;
+    }
+
+    if(is_struct(_ref)) {
+		__AEPause(_ref)
+    } else {
+		var _sound = __AESystemFindSound(_ref);
 
         if(_sound != undefined) {
             __AEPause(_sound)
         }
-    } else {
-        __AEPause(_ref)
     }
 
 }
@@ -43,15 +46,18 @@ function __AEResume(_sound) {
 /// @return {Undefined}
 function __AEResumeByRef(_ref) {
 
-    // If it's a real value, it means we receive the Id.Sound instead of Played reference
-    if(is_real(_ref)) {
+    if(is_undefined(_ref)) {
+        return;
+    }
+
+    if(is_struct(_ref)) {
+		__AEResume(_ref)
+    } else {
         var _sound = __AESystemFindSound(_ref);
 
         if(_sound != undefined) {
             __AEResume(_sound)
         }
-    } else {
-        __AEResume(_ref)
     }
 
 }

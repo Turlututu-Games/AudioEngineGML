@@ -200,7 +200,7 @@ function __AEMusicPlayMultiTrackWithFade(_musicInstance, _category, _fade, _prev
 			continue;
 		}
 		
-        _system.playingMap[$ _ref] = _playing;
+        _system.playingMap[$ string(_ref)] = _playing;
         array_push(_system.playing, _playing);
 
         // Feather ignore once GM1041 The enum value is correct
@@ -267,7 +267,7 @@ function __AEMusicPlaySingleTrackWithFade(_musicInstance, _category, _fade, _new
 
     var _playing = new __AESystemPlaying(_newMusic.asset, _ref, $"{__AUDIOENGINE_PREFIX_MUSIC}-{_category}", false, _newMusic.volume);
 	
-    _system.playingMap[$ _ref] = _playing;
+    _system.playingMap[$ string(_ref)] = _playing;
     array_push(_system.playing, _playing);
 
     // Feather ignore once GM1041

@@ -41,8 +41,8 @@ function __AEVolumeResolve(_type, _volumeType, _category, _sound, _busParam = un
 /// @return {Struct.__AEBus} Updated bus
 function __AEVolumeUpdate(_type, _volumeType, _category, _newVolume) {
 
-    if (!is_real(_newVolume)) {
-        __AELogError("Volume must be a real number, got: " + string(typeof(_newVolume)));
+    if (!is_numeric(_newVolume)) {
+        __AELogError("Volume must be a number, got: " + string(typeof(_newVolume)));
         return;
     }
 

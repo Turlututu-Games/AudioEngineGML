@@ -134,7 +134,7 @@ function __AESystemFindInArray(_array, _property, _value) {
 function __AESystemFindSound(_ref) {
     static _system = __AudioEngineSystem();
 
-    return _system.playingMap[$ _ref];
+    return _system.playingMap[$ string(_ref)];
 }
 
 #region Types
