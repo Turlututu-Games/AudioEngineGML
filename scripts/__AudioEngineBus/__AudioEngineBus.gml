@@ -28,9 +28,9 @@ function __AEBusSetListenerPosition(_x, _y, _z = 0) {
 
     audio_listener_position(_x, _y, _z - __AUDIOENGINE_LISTENER_DEPTH);
 
-    _system.position.posX = _x;
-    _system.position.posY = _y;
-    _system.position.posZ = _z;
+    _system.position.x = _x;
+    _system.position.y = _y;
+    _system.position.z = _z;
 
     var _busNames = struct_get_names(_system.bus);
 
@@ -99,7 +99,7 @@ function __AEBusGet(_busType, _busCategory, _cleanOnRoomEnd = false) {
         _busType == __AUDIOENGINE_PREFIX_UI ||
         _busType == __AUDIOENGINE_PREFIX_STATIC_GAME
     ) {
-        audio_emitter_position(_system.bus[$ _busName].emitter, _system.position.posX, _system.position.posY, _system.position.posZ);
+        audio_emitter_position(_system.bus[$ _busName].emitter, _system.position.x, _system.position.y, _system.position.z);
     }
 
     return _system.bus[$ _busName];
@@ -190,7 +190,7 @@ function __AEBusEffectSet(_effect, _effectIndex, _busName) {
 
     var _bus = __AEBusGetByName(_busName);
 
-    if(!_bus) {
+    if(is_undefined(_bus)) {
         return;
     }
 
@@ -209,7 +209,7 @@ function __AEBusEffectsSet(_effects, _busName) {
 
     for(var _effectIndex = 0; _effectIndex < _effectsLength; _effectIndex++) {
         var _bus = __AEBusGetByName(_busName);
-        if(!_bus) {
+        if(is_undefined(_bus)) {
             continue;
         }
 
@@ -240,7 +240,7 @@ function __AEBusEffectClear(_effectIndex, _busName) {
 
     var _bus = __AEBusGetByName(_busName);
 
-    if(!_bus) {
+    if(is_undefined(_bus)) {
         return;
     }
 
@@ -255,7 +255,7 @@ function __AEBusEffectClear(_effectIndex, _busName) {
 function __AEBusEffectClearAll(_busName) {
     var _bus = __AEBusGetByName(_busName);
 
-    if(!_bus) {
+    if(is_undefined(_bus)) {
         return;
     }
 

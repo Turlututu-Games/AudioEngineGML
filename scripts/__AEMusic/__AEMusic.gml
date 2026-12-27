@@ -136,7 +136,7 @@ function __AEMusicPlayWithFade(_musicInstance, _category, _fade, _previousMoods,
     // Feather ignore once GM1041
     var _newMusic = __AEMusicLibraryGetSound(_musicInstance);
 
-    if(!_newMusic) {
+    if(is_undefined(_newMusic)) {
         // The music does not exists! Log it
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogError($"Invalid music id: {_musicInstance}");

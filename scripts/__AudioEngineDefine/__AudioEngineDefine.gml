@@ -489,7 +489,7 @@ function __AEDefineCheckOptionsValid(_options, _list) {
 
             var _foundOption = __AESystemFindInArray(_list, "name", _optionKey);
 
-            if(!_foundOption) {
+            if(is_undefined(_foundOption)) {
                 __AELogWarning(_optionKey, "is not a valid option");
                 _errors = true;
             } else {

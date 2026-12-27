@@ -11,7 +11,7 @@ function __AEUIPlay(_uiSoundInstance, _category, _volumeOffset, _pitchOffset) {
     // Feather ignore once GM1041 The enum value is correct
     var _newSound = __AEUILibraryGetSound(_uiSoundInstance);
 
-    if(!_newSound) {
+    if(is_undefined(_newSound)) {
         // The sound does not exists! Log it
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogError($"Invalid ui sound id: {_uiSoundInstance}");

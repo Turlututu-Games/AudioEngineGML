@@ -16,7 +16,7 @@ function __AEGamePlay(_gameSoundInstance, _id, _spatialKey, _x, _y, _z, _volumeO
     // Feather ignore once GM1041 The enum value is correct
     var _newSound = __AEGameLibraryGetSound(_gameSoundInstance);
 
-    if(!_newSound) {
+    if(is_undefined(_newSound)) {
         // The sound does not exists! Log it
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogError($"Invalid game sound id: {_gameSoundInstance}");
@@ -196,7 +196,7 @@ function __AEGamePositionFound(_sound, _x, _y, _z) {
 
     var _bus = __AEBusGetByName(_sound.busName);
 
-    if(!_bus) {
+    if(is_undefined(_bus)) {
         // The bus does not exists
         return;
     }
