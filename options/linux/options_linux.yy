@@ -8,7 +8,7 @@
   "option_linux_display_name":"AudioEngineGML",
   "option_linux_display_splash":false,
   "option_linux_enable_steam":false,
-  "option_linux_homepage":"http://www.yoyogames.com",
+  "option_linux_homepage":"https://turlututu-games.github.io/AudioEngineGML/#/",
   "option_linux_icon":"${options_dir}/linux/icons/64.png",
   "option_linux_interpolate_pixels":true,
   "option_linux_long_desc":"",
@@ -20,7 +20,7 @@
   "option_linux_start_fullscreen":false,
   "option_linux_sync":false,
   "option_linux_texture_page":"2048x2048",
-  "option_linux_version":"1.0.0.0",
+  "option_linux_version":"2.0.0",
   "resourceType":"GMLinuxOptions",
   "resourceVersion":"2.0",
 }
