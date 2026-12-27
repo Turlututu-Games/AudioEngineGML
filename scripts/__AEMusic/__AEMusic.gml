@@ -31,7 +31,7 @@ function __AEMusicStop(_category) {
     // Feather ignore once GM1041 The enum value is correct
     var _currentMusic = __AEMusicGetCurrentMusic(_category);
 
-    if(_currentMusic.id != -1) {
+    if(_currentMusic.musicId != -1) {
 
         if(_currentMusic.multi) {
             for(var _i = 0; _i < array_length(_currentMusic.tracks); _i++) {
@@ -89,7 +89,7 @@ function __AEMusicStopWithFade(_category, _fade) {
     // Feather ignore once GM1041
     var _currentMusic = __AEMusicGetCurrentMusic(_category);
 
-    if(_currentMusic.id != -1) {
+    if(_currentMusic.musicId != -1) {
         with(__oAudioEngineManager) {
 
             if(_currentMusic.multi) {
@@ -298,14 +298,14 @@ function __AEMusicCurrentMusicTrack(_asset = noone, _isStream = false, _mood = 0
 
 /// @desc Current Music
 /// @private
-/// @param {Enum.AE_MUSIC} [_id] Music id
+/// @param {Enum.AE_MUSIC} [_musicId] Music id
 /// @param {Array<Struct.__AEMusicCurrentMusicTrack>} [_tracks] Tracks
 /// @param {Bool} [_multi] Is multi-track
 /// @param {Array<Enum.AE_MULTITRACK_MOOD>} [_moods] Active moods
 /// @param {Real} [_volume] Volume
 // Feather ignore once GM1045
-function __AEMusicCurrentMusic(_id = -1, _tracks = [], _multi = false, _moods = [0], _volume = 1) constructor {
-    id = _id;
+function __AEMusicCurrentMusic(_musicId = -1, _tracks = [], _multi = false, _moods = [0], _volume = 1) constructor {
+    musicId = _musicId;
     tracks = _tracks
     multi = _multi;
     moods = _moods;

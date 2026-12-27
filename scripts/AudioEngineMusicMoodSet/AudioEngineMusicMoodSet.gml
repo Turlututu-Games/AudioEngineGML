@@ -18,7 +18,7 @@ function AudioEngineMusicMoodSet(_mood, _category = 0, _crossfadeTime = __AUDIOE
 
     var _bus = __AEBusGet(__AUDIOENGINE_PREFIX_MUSIC, _category);
 
-    if(_currentMusic.id != -1 && _currentMusic.multi) {
+    if(_currentMusic.musicId != -1 && _currentMusic.multi) {
         for(var _i = 0; _i < array_length(_currentMusic.tracks); _i++) {
             var _track = _currentMusic.tracks[_i];
             var _volume = __AEMusicResolveVolume(_category, _track, _bus);

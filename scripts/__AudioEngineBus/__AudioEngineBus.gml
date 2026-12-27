@@ -59,6 +59,8 @@ function __AEBusGetByName(_busName) {
     if(_system.bus[$ _busName] != undefined) {
         return _system.bus[$ _busName];
     }
+	
+	return undefined;
 }
 
 /// @desc Get or create Bus
