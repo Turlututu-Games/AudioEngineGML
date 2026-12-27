@@ -14,7 +14,7 @@ function __AEStreamReturnAsset(_asset) {
         var _audio = audio_create_stream(_asset.asset);
 
         // Store the stream for the moment
-		if(is_handle(_audio) && audio_exists(_audio)) {
+		if(__AESystemAudioExists(_audio)) {
 		    _system.streams[$ _asset.asset] = _audio;
 		}
 
@@ -41,7 +41,7 @@ function __AEStreamCleanup(_assetName, _assetId) {
         struct_remove(_system.streams, _assetName);
     }
 	
-	if(is_handle(_assetId) && audio_exists(_assetId)) {
+	if(__AESystemAudioExists(_assetId)) {
 	    return audio_destroy_stream(_assetId);
 	}
 	return -1;	
@@ -59,7 +59,7 @@ function __AEStreamCleanupAll() {
         var _name = _streamNames[_i];
 		var _stream = _system.streams[$ _name];
 
-		if(is_handle(_stream) && audio_exists(_stream)) {
+		if(__AESystemAudioExists(_stream)) {
 		    audio_destroy_stream(_stream);
 		}
     }

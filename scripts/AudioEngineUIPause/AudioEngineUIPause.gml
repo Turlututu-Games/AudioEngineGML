@@ -1,7 +1,7 @@
 /// @desc Pause a ui sound
 /// @module UI
 /// @see https://turlututu-games.github.io/AudioEngineGML/#/Functions-UI?id=AudioEngineUIPause
-/// @param {Id.Sound,Struct.__AESystemPlaying} _ref Sound reference
+/// @param {Id.Sound,Struct.__AESystemPlaying,Undefined} _ref Sound reference. Does nothing if undefined
 /// @return {Undefined}
 function AudioEngineUIPause(_ref) {
     //Simply call the generic method

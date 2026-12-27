@@ -559,17 +559,11 @@ function __AEDefineCheckAssetValid(_asset) {
             return __AEDefineCheckAssetStreamValid(_asset);
         }
 
-        if(!is_handle(_asset)) {
-            // Feather ignore once GM1019 Ignore invalid type error
-            __AELogWarning(_asset, "is not a handle");
-            return false;
-        }
-
-        if(!audio_exists(_asset)) {
-            // Feather ignore once GM1019 Ignore invalid type error
-            __AELogWarning(_asset, "is not a audio asset");
-            return false;
-        }
+		if(!__AESystemAudioExists(_asset)) {
+		    // Feather ignore once GM1019 Ignore invalid type error
+		    __AELogWarning(_asset, "is not a audio asset");
+		    return false;
+		}
 
         if(audio_get_type(_asset) != 0) {
             // Feather ignore once GM1019 Ignore invalid type error
@@ -609,14 +603,7 @@ function __AEDefineCheckAssetStreamValid(_asset) {
 
         _cleanupStream = audio_create_stream(_asset);
 
-        if(!is_handle(_cleanupStream)) {
-
-            // Feather ignore once GM1019 Ignore invalid type error
-            __AELogWarning(_asset, "stream is not a handle");
-            return false;
-        }
-
-        if(!audio_exists(_cleanupStream)) {
+        if(!__AESystemAudioExists(_cleanupStream)) {
 
             // Feather ignore once GM1019 Ignore invalid type error
             __AELogWarning(_asset, "stream is not a audio asset");
@@ -637,7 +624,7 @@ function __AEDefineCheckAssetStreamValid(_asset) {
         return true;
     } catch(_exception) {
 
-		if(is_handle(_cleanupStream) && audio_exists(_cleanupStream)) {
+		if(__AESystemAudioExists(_cleanupStream)) {
 		    audio_destroy_stream(_cleanupStream);
 		}
 

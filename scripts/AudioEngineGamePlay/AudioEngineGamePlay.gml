@@ -12,7 +12,7 @@ function AudioEngineGamePlay(_gameSoundInstance, _category = 0, _volumeOffset = 
     return __AEGamePlay(_gameSoundInstance, _category, $"c{_category}", 0, 0, 0, _volumeOffset, _pitchOffset, []);
 }
 
-/// @desc Play a spatialized game sound at a position. Position do nothing for non-spatialized sounds
+/// @desc Play a spatialized game sound at a position. Position do nothing for non-spatialized sounds, which play on the main category
 /// @module Game
 /// @see https://turlututu-games.github.io/AudioEngineGML/#/Functions-Game?id=AudioEngineGamePlayAt
 /// @param {Enum.AE_GAME_SOUND} _gameSoundInstance Sound key
@@ -32,7 +32,7 @@ function AudioEngineGamePlayAt(_gameSoundInstance, _x, _y, _z = 0, _volumeOffset
     return __AEGamePlay(_gameSoundInstance, 0, $"p{_id}", _x, _y, _z, _volumeOffset, _pitchOffset, _effectsArray);
 }
 
-/// @desc Play a spatialized game sound at a position. Position do nothing for non-spatialized sounds
+/// @desc Play a spatialized game sound at a position. Position do nothing for non-spatialized sounds, which play on the main category
 /// @module Game
 /// @see https://turlututu-games.github.io/AudioEngineGML/#/Functions-Game?id=AudioEngineGamePlayAtObject
 /// @param {Enum.AE_GAME_SOUND} _gameSoundInstance Sound key

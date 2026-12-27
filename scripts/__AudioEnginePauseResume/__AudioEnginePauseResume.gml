@@ -10,7 +10,7 @@ function __AEPause(_sound) {
 
 /// @desc Pause a sound currently playing by ref
 /// @private
-/// @param {Id.Sound,Struct.__AESystemPlaying} _ref Sound reference
+/// @param {Id.Sound,Struct.__AESystemPlaying,Undefined} _ref Sound reference. Does nothing if undefined
 /// @return {Undefined}
 function __AEPauseByRef(_ref) {
 
@@ -42,7 +42,7 @@ function __AEResume(_sound) {
 
 /// @desc Resume a sound by ref
 /// @private
-/// @param {Id.Sound,Struct.__AESystemPlaying} _ref Sound reference
+/// @param {Id.Sound,Struct.__AESystemPlaying,Undefined} _ref Sound reference. Does nothing if undefined
 /// @return {Undefined}
 function __AEResumeByRef(_ref) {
 

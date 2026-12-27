@@ -79,6 +79,14 @@ function __AESystemSoundIsAlive(_ref) {
     return audio_is_playing(_ref) || audio_is_paused(_ref);
 }
 
+/// @desc Check that a value is an existing audio asset or stream. Assets are handles on desktop and plain numbers on HTML5
+/// @private
+/// @param {Any} _audio Value to check
+/// @return {Bool} True if the audio asset or stream exists
+function __AESystemAudioExists(_audio) {
+    return (is_handle(_audio) || is_numeric(_audio)) && audio_exists(_audio);
+}
+
 /// @desc Filter and return all the sounds from a category
 /// @private
 /// @param {String} _type Type of bus
