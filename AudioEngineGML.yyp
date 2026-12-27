@@ -2,7 +2,7 @@
   "$GMProject":"v1",
   "%Name":"AudioEngineGML",
   "AudioGroups":[
-    {"$GMAudioGroup":"","%Name":"audiogroup_default","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
+    {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
   ],
   "configs":{
     "children":[],
@@ -22,7 +22,10 @@
     {"$GMFolder":"","%Name":"attack","folderPath":"folders/Example/sounds/attack.yy","name":"attack","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"car","folderPath":"folders/Example/sounds/car.yy","name":"car","resourceType":"GMFolder","resourceVersion":"2.0",},
   ],
-  "ForcedPrefabProjectReferences":[],
+  "ForcedPrefabProjectReferences":[
+    {"link":"io.gamemaker.gm_filter_vignette-1.0.0","name":"io.gamemaker.gm_filter_vignette-1.0.0","path":"io.gamemaker.gm_filter_vignette-1.0.0.yyp",},
+    {"link":"io.gamemaker.gm_filter_stripes-1.0.0","name":"io.gamemaker.gm_filter_stripes-1.0.0","path":"io.gamemaker.gm_filter_stripes-1.0.0.yyp",},
+  ],
   "IncludedFiles":[
     {"$GMIncludedFile":"","%Name":"Interior Birdecorator Menu_LOOP.ogg","CopyToMask":-1,"filePath":"datafiles","name":"Interior Birdecorator Menu_LOOP.ogg","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"test.md","CopyToMask":-1,"filePath":"datafiles","name":"test.md","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
@@ -32,7 +35,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2024.1400.0.815",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"AudioEngineGML",
   "resources":[

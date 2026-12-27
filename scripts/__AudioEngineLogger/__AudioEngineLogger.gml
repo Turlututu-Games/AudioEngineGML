@@ -326,24 +326,58 @@ function __AELoggerTargetInternal(_logger) {
     _logger.callback.error = __AELoggerInternalError;
 }
 
-/// @desc Set Snitch logging functions
+/// @desc Set Snitch logging functions. Falls back to the internal logger if Snitch is not installed
 /// @private
 /// @param {Struct.__AELoggerInstance} _logger Logger instance
-/// @return {Undefined}
+/// @return {Bool} True if Snitch was found and set, false if the internal logger was used instead
 function __AELoggerTargetSnitch(_logger) {
+    var _snitch = __AELoggerFindFunction("Snitch");
+    var _snitchSoftError = __AELoggerFindFunction("SnitchSoftError");	
+	
+    if(_snitch == undefined || _snitchSoftError == undefined) {
+        __AELoggerTargetInternal(_logger);
+        _logger.target = AE_LOGGER_TARGET.INTERNAL;
+
+        // Feather ignore once GM1019 Ignore invalid type error
+        __AELogWarning("Snitch logger target requested but Snitch is not installed, using internal logger");
+        return false;
+    }	
+		
     _logger.callback.verbose = show_debug_message;
-    _logger.callback.warning = SnitchSoftError;
-    _logger.callback.error = Snitch;
+    _logger.callback.warning = _snitchSoftError;
+    _logger.callback.error = _snitch;
+	
+	_logger.target = AE_LOGGER_TARGET.SNITCH;
+	
+	return true;
 }
 
-/// @desc Set Turlututu logging functions
+/// @desc Set Turlututu logging functions. Falls back to the internal logger if Turlututu logging is not installed
 /// @private
 /// @param {Struct.__AELoggerInstance} _logger Logger instance
-/// @return {Undefined}
+/// @return {Bool} True if Snitch was found and set, false if the internal logger was used instead
 function __AELoggerTargetTurlututu(_logger) {
-    _logger.callback.verbose = writeDebugLog;
-    _logger.callback.warning = writeInfoLog;
-    _logger.callback.error = writeErrorLog;
+	
+    var _turlututuDebug = __AELoggerFindFunction("writeDebugLog");
+    var _turlututuInfo = __AELoggerFindFunction("writeInfoLog");
+    var _turlututuError = __AELoggerFindFunction("writeErrorLog");
+	
+    if(_turlututuDebug == undefined || _turlututuInfo == undefined || _turlututuError == undefined) {
+        __AELoggerTargetInternal(_logger);
+        _logger.target = AE_LOGGER_TARGET.INTERNAL;
+
+        // Feather ignore once GM1019 Ignore invalid type error
+        __AELogWarning("Turlututu logger target requested but Turlututu Logging is not installed, using internal logger");
+        return false;
+    }	
+		
+    _logger.callback.verbose = _turlututuDebug;
+    _logger.callback.warning = _turlututuInfo;
+    _logger.callback.error = _turlututuError;
+	
+	_logger.target = AE_LOGGER_TARGET.TURLUTUTU;
+		
+	return true;
 }
 
 /// @desc Set custom callbacks for logging
@@ -359,20 +393,30 @@ function __AELoggerTargetCustom(_logger, _errorCallback = undefined, _warningCal
     _logger.callback.error = _errorCallback;
 }
 
+/// @desc Find a script function by name. Returns a callable method, or undefined if it does not exist.
+/// @private
+/// @param {String} _name Function name
+/// @return {Function,Undefined} Callable method, or undefined
+function __AELoggerFindFunction(_name) {
+    var _index = asset_get_index(_name);
+
+    if(!script_exists(_index)) {
+        return undefined;
+    }
+
+    return method(undefined, _index);
+}
+
 /// @desc Return the default target, checking if some functions exists
 /// @private
 /// @return {Enum.AE_LOGGER_TARGET} Default target for logger
 function __AELoggerInitTarget(){
-    if(variable_global_exists("Snitch")) {
-        if(is_callable(Snitch)) {
-            return AE_LOGGER_TARGET.SNITCH;
-        }
+    if(__AELoggerFindFunction("Snitch") != undefined) {
+        return AE_LOGGER_TARGET.SNITCH;
     }
 
-    if(variable_global_exists("writeInfoLog")) {
-        if(is_callable(writeInfoLog)) {
-            return AE_LOGGER_TARGET.TURLUTUTU;
-        }
+    if(__AELoggerFindFunction("writeInfoLog") != undefined) {
+        return AE_LOGGER_TARGET.TURLUTUTU;
     }
 
     return AE_LOGGER_TARGET.INTERNAL;

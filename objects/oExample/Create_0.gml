@@ -24,6 +24,9 @@ AE_GAME_SOUND_WARNING = 3
 AE_GAME_SOUND_RIVER = 4
 
 #region General
+panelScroll = 0;
+panel = [];
+
 // Crusher Effect
 crusherEnabled = false;
 debugCrusherPrevious = false;

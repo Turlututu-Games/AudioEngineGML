@@ -5,8 +5,8 @@
 /// @return {Undefined}
 function AudioEngineGameSetVolume(_newVolume) {
 
-    if (!is_real(_newVolume)) {
-        __AELogError("Volume must be a real number, got: " + string(typeof(_newVolume)));
+    if (!is_numeric(_newVolume)) {
+        __AELogError("Volume must be a number, got: " + string(typeof(_newVolume)));
         return;
     }
 
@@ -40,8 +40,8 @@ function AudioEngineGameSetVolume(_newVolume) {
 /// @return {Undefined}
 function AudioEngineGameSetSpatializedVolume(_newVolume) {
 
-    if (!is_real(_newVolume)) {
-        __AELogError("Volume must be a real number, got: " + string(typeof(_newVolume)));
+    if (!is_numeric(_newVolume)) {
+        __AELogError("Volume must be a number, got: " + string(typeof(_newVolume)));
         return;
     }
 

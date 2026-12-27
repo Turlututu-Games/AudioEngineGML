@@ -6,6 +6,12 @@ Sound management in GameMaker can be a little intimidating. It requires managing
 
 AudioEngineGML is a library designed to simplify all this, with pre-configured sound channels.
 
+## Requirements
+
+- GameMaker **LTS 2026.0** or later, with the GMS2 runtime (VM or YYC). GMRT is not supported.
+- Projects on older GameMaker versions (2024.14, LTS 2022) should use release `1.0.0` of the library. Packages exported from LTS 2026 cannot be imported into older IDE versions.
+- The library works with GameMaker's strict audio error checking turned on.
+
 ## General features
 
 - Each sound/group of sounds is identified by an Enum key. No need to reference the asset directly, just the corresponding key.

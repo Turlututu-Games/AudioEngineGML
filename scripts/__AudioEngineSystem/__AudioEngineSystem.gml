@@ -1,12 +1,14 @@
 #macro __AUDIOENGINE_MANAGER_DEPTH  16002
 
-#macro __AUDIOENGINE_VERSION  "1.0.0"
-#macro __AUDIOENGINE_DATE     "2026-01-10"
+#macro __AUDIOENGINE_VERSION  "2.0.0"
+#macro __AUDIOENGINE_DATE     "2026-12-27"
 
 #macro __AUDIOENGINE_PREFIX_MUSIC                "music"
 #macro __AUDIOENGINE_PREFIX_UI                    "ui"
 #macro __AUDIOENGINE_PREFIX_STATIC_GAME            "static"
 #macro __AUDIOENGINE_PREFIX_SPATIALIZED_GAME    "spatial"
+
+#macro __AUDIOENGINE_LISTENER_DEPTH 300
 
 // If true, volume calculation will be added in verbose logs
 #macro __AUDIOENGINE_DEBUG_VOLUME false
@@ -71,6 +73,22 @@ function __AESystemUniqueId() {
     return counter;
 }
 
+/// @desc Check if a sound still exists
+/// @param {Id.Sound,Asset.GMSound} _ref Sound reference
+/// @private
+/// @return {Bool} Flag is sound is alive
+function __AESystemSoundIsAlive(_ref) {
+    return audio_is_playing(_ref) || audio_is_paused(_ref);
+}
+
+/// @desc Check that a value is an existing audio asset or stream. Assets are handles on desktop and plain numbers on HTML5
+/// @private
+/// @param {Any} _audio Value to check
+/// @return {Bool} True if the audio asset or stream exists
+function __AESystemAudioExists(_audio) {
+    return (is_handle(_audio) || is_numeric(_audio)) && audio_exists(_audio);
+}
+
 /// @desc Filter and return all the sounds from a category
 /// @private
 /// @param {String} _type Type of bus
@@ -81,15 +99,16 @@ function __AESystemFilterSoundByTypeAndCategory(_type, _category = undefined) {
 
     var _playingLength = array_length(_system.playing);
 
-    var _term = is_undefined(_category) ? $"{_type}-" : $"{_type}-{_category}"
-
     var _filtered = [];
 
     for(var _i = 0; _i < _playingLength; _i++) {
         var _playing = _system.playing[_i];
+		
+		var _match = is_undefined(_category)
+			? string_starts_with(_playing.busName, $"{_type}-")
+			: _playing.busName == $"{_type}-{_category}";		
 
-        // Feather ignore once GM1041
-        if(string_starts_with(_playing.busName, _term) ) {
+        if(_match) {
             array_push(_filtered, _playing)
         }
     }
@@ -125,7 +144,7 @@ function __AESystemFindInArray(_array, _property, _value) {
 function __AESystemFindSound(_ref) {
     static _system = __AudioEngineSystem();
 
-    return _system.playingMap[$ _ref];
+    return _system.playingMap[$ string(_ref)];
 }
 
 #region Types
@@ -300,7 +319,7 @@ function __AESystem(_volumes = new __AESystemVolumes(), _streams = {}, _playing 
 
     initialized = false;
 
-    audio_listener_position(_position.x, _position.y, _position.z);
+    audio_listener_position(_position.x, _position.y, _position.z - __AUDIOENGINE_LISTENER_DEPTH);
 
     // Fix default inverted stereo
     audio_listener_orientation(0, 0, 1000, 0, -1 ,0);

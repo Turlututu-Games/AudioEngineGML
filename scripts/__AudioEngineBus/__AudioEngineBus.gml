@@ -26,7 +26,7 @@ function __AEBus(_emitter, _bus, _volume, _category, _cleanOnRoomEnd, _type) con
 function __AEBusSetListenerPosition(_x, _y, _z = 0) {
     static _system = __AudioEngineSystem();
 
-    audio_listener_position(_x, _y, _z);
+    audio_listener_position(_x, _y, _z - __AUDIOENGINE_LISTENER_DEPTH);
 
     _system.position.x = _x;
     _system.position.y = _y;
@@ -59,6 +59,8 @@ function __AEBusGetByName(_busName) {
     if(_system.bus[$ _busName] != undefined) {
         return _system.bus[$ _busName];
     }
+	
+	return undefined;
 }
 
 /// @desc Get or create Bus
@@ -188,7 +190,7 @@ function __AEBusEffectSet(_effect, _effectIndex, _busName) {
 
     var _bus = __AEBusGetByName(_busName);
 
-    if(!_bus) {
+    if(is_undefined(_bus)) {
         return;
     }
 
@@ -207,7 +209,7 @@ function __AEBusEffectsSet(_effects, _busName) {
 
     for(var _effectIndex = 0; _effectIndex < _effectsLength; _effectIndex++) {
         var _bus = __AEBusGetByName(_busName);
-        if(!_bus) {
+        if(is_undefined(_bus)) {
             continue;
         }
 
@@ -238,7 +240,7 @@ function __AEBusEffectClear(_effectIndex, _busName) {
 
     var _bus = __AEBusGetByName(_busName);
 
-    if(!_bus) {
+    if(is_undefined(_bus)) {
         return;
     }
 
@@ -253,7 +255,7 @@ function __AEBusEffectClear(_effectIndex, _busName) {
 function __AEBusEffectClearAll(_busName) {
     var _bus = __AEBusGetByName(_busName);
 
-    if(!_bus) {
+    if(is_undefined(_bus)) {
         return;
     }
 
@@ -319,4 +321,20 @@ function __AEBusCheckEffectValid(_effect) {
 
         return false;
     }
+}
+
+/// @desc Check if a bus is still used by a playing sound
+/// @private
+/// @param {String} _busName Bus name
+/// @return {Bool} True if at least one playing sound uses the bus
+function __AEBusInUse(_busName) {
+    static _system = __AudioEngineSystem();
+
+    for(var _i = 0; _i < array_length(_system.playing); _i++) {
+        if(_system.playing[_i].busName == _busName) {
+            return true;
+        }
+    }
+
+    return false;
 }

@@ -3,7 +3,7 @@
   "%Name":"tvOS",
   "name":"tvOS",
   "option_tvos_build_number":0,
-  "option_tvos_bundle_name":"com.company.game",
+  "option_tvos_bundle_name":"ch.turlututugames.audioengine",
   "option_tvos_display_cursor":false,
   "option_tvos_display_name":"AudioEngineGML",
   "option_tvos_enable_broadcast":false,
@@ -25,7 +25,7 @@
   "option_tvos_topshelf_2x":"${options_dir}/tvos/topshelf/topshelf_2x.png",
   "option_tvos_topshelf_wide":"${options_dir}/tvos/topshelf/topshelf_wide.png",
   "option_tvos_topshelf_wide_2x":"${options_dir}/tvos/topshelf/topshelf_wide_2x.png",
-  "option_tvos_version":"1.0.0.0",
+  "option_tvos_version":"2.0.0",
   "resourceType":"GMtvOSOptions",
   "resourceVersion":"2.0",
 }

@@ -15,7 +15,7 @@ for(var _i = 0; _i < _arraySize; _i++) {
     if(_system.playing[_i].ref == _ref) {
 
         _found = _system.playing[_i];
-        _system.playingMap[$ _ref] = undefined;
+		struct_remove(_system.playingMap, string(_ref));
         array_delete(_system.playing, _i, 1);
         break;
     }
@@ -36,7 +36,7 @@ for(var _i = 0; _i < _arraySize; _i++) {
     }
 }
 
-if(string_starts_with(_found.busName, $"{__AUDIOENGINE_PREFIX_SPATIALIZED_GAME}-")) {
+if(string_starts_with(_found.busName, $"{__AUDIOENGINE_PREFIX_SPATIALIZED_GAME}-") && !__AEBusInUse(_found.busName)) {
     __AEBusClear(_found.busName);
 }
 

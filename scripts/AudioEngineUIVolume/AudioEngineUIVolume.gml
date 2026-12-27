@@ -5,6 +5,11 @@
 /// @return {Undefined}
 function AudioEngineUISetVolume(_newVolume) {
 
+    if (!is_numeric(_newVolume)) {
+        __AELogError("Volume must be a number, got: " + string(typeof(_newVolume)));
+        return;
+    }
+
     static _system = __AudioEngineSystem();
 
     var _busArray = __AEBusGetAll(__AUDIOENGINE_PREFIX_UI);

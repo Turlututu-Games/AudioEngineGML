@@ -8,7 +8,7 @@ function AudioEngineMusicPause(_category = 0) {
     // Feather ignore once GM1041 The enum value is correct
     var _currentMusic = __AEMusicGetCurrentMusic(_category);
 
-    if(_currentMusic.id != -1) {
+    if(_currentMusic.musicId != -1) {
 
         array_foreach(_currentMusic.tracks, __AEPause);
 

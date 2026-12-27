@@ -74,7 +74,7 @@ for(var _i = 0; _i < 8; _i++) {
 
 debugEffectsCount = count;
 
-if(_currentMusic.id != -1) {
+if(_currentMusic.musicId != -1) {
 
     debugMusicPlayed = [];
 

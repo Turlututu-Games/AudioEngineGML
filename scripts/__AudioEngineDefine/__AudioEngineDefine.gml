@@ -18,7 +18,7 @@ function AudioEngineDefineMusicOptions(_priority = 1, _volume = 1) constructor {
 /// @return {Undefined}
 function AudioEngineDefineMusic(_musicIndex, _asset, _options = {}){
 
-    static _system = __AudioEngineSystem();
+    var _system = __AudioEngineSystem();
     static _defaultOptions = new AudioEngineDefineMusicOptions();
 
     if(_system.initialized) {
@@ -27,8 +27,8 @@ function AudioEngineDefineMusic(_musicIndex, _asset, _options = {}){
     }
 
     if(!__AEDefineCheckOptionsValid(_options, [
-        { name: "priority", type: OptionCheckType.Real, minValue: 0, maxValue: 100 },
-        { name: "volume", type: OptionCheckType.Real, minValue: 0, maxValue: 1 }
+        { name: "priority", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 100 },
+        { name: "volume", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 1 }
     ])) {
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogError(_options, "is not valid");
@@ -88,7 +88,7 @@ function AudioEngineDefineMultiTrackOptions(_priority = 1) constructor {
 /// @return {Undefined}
 function AudioEngineDefineMultiTrackMusic(_musicIndex, _tracks, _options = {}){
 
-    static _system = __AudioEngineSystem();
+    var _system = __AudioEngineSystem();
     static _defaultOptions = new AudioEngineDefineMultiTrackOptions();
 
     if(_system.initialized) {
@@ -97,7 +97,7 @@ function AudioEngineDefineMultiTrackMusic(_musicIndex, _tracks, _options = {}){
     }
 
     if(!__AEDefineCheckOptionsValid(_options, [
-        { name: "priority", type: OptionCheckType.Real, minValue: 0, maxValue: 100 }
+        { name: "priority", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 100 }
     ])) {
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogError(_options, "is not valid");
@@ -176,7 +176,7 @@ function AudioEngineDefineUISoundOptions(_priority = 1, _volume = 1, _volumeVari
 /// @return {Undefined}
 function AudioEngineDefineUISound(_uiSoundIndex, _asset, _options = {}){
 
-    static _system = __AudioEngineSystem();
+    var _system = __AudioEngineSystem();
     static _defaultOptions = new AudioEngineDefineUISoundOptions();
 
     if(_system.initialized) {
@@ -185,11 +185,11 @@ function AudioEngineDefineUISound(_uiSoundIndex, _asset, _options = {}){
     }
 
     if(!__AEDefineCheckOptionsValid(_options, [
-        { name: "priority", type: OptionCheckType.Real, minValue: 0, maxValue: 100 },
-        { name: "volume", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "volumeVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitch", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitchVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 }
+        { name: "priority", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 100 },
+        { name: "volume", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 1 },
+        { name: "volumeVariance", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 1 },
+        { name: "pitch", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0 },
+        { name: "pitchVariance", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0 }
     ])) {
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogError(_options, "is not valid");
@@ -233,7 +233,7 @@ function AudioEngineDefineUISound(_uiSoundIndex, _asset, _options = {}){
 /// @return {Undefined}
 function AudioEngineDefineUISoundArray(_uiSoundIndex, _assets, _options = {}) {
 
-    static _system = __AudioEngineSystem();
+    var _system = __AudioEngineSystem();
     static _defaultOptions = new AudioEngineDefineUISoundOptions();
 
     if(_system.initialized) {
@@ -242,11 +242,11 @@ function AudioEngineDefineUISoundArray(_uiSoundIndex, _assets, _options = {}) {
     }
 
     if(!__AEDefineCheckOptionsValid(_options, [
-        { name: "priority", type: OptionCheckType.Real, minValue: 0, maxValue: 100 },
-        { name: "volume", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "volumeVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitch", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitchVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 }
+        { name: "priority", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 100 },
+        { name: "volume", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 1 },
+        { name: "volumeVariance", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 1 },
+        { name: "pitch", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0 },
+        { name: "pitchVariance", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0 }
     ])) {
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogError(_options, "is not valid");
@@ -317,12 +317,12 @@ function AudioEngineDefineGameSoundOptions(_loop = false, _cleanOnRoomEnd = true
 /// @module Configuration
 /// @see https://turlututu-games.github.io/AudioEngineGML/#/Functions-Configuration?id=AudioEngineDefineGameSound
 /// @param {Enum.AE_GAME_SOUND} _gameSoundIndex Game sound index
-/// @param {Asset.GMSound|String} _asset Sound asset
+/// @param {Asset.GMSound,String} _asset Sound asset
 /// @param {Struct.AudioEngineDefineGameSoundOptions} [_options] Options
 /// @return {Undefined}
 function AudioEngineDefineGameSound(_gameSoundIndex, _asset, _options = {}){
 
-    static _system = __AudioEngineSystem();
+    var _system = __AudioEngineSystem();
     static _defaultOptions = new AudioEngineDefineGameSoundOptions();
 
     if(_system.initialized) {
@@ -331,14 +331,14 @@ function AudioEngineDefineGameSound(_gameSoundIndex, _asset, _options = {}){
     }
 
     if(!__AEDefineCheckOptionsValid(_options, [
-        { name: "priority", type: OptionCheckType.Real, minValue: 0, maxValue: 100 },
-        { name: "volume", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "volumeVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitch", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitchVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "spatialized", type: OptionCheckType.Boolean },
-        { name: "loop", type: OptionCheckType.Boolean },
-        { name: "cleanOnRoomEnd", type: OptionCheckType.Boolean }
+        { name: "priority", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 100 },
+        { name: "volume", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 1 },
+        { name: "volumeVariance", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 1 },
+        { name: "pitch", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0 },
+        { name: "pitchVariance", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0 },
+        { name: "spatialized", type: AE_OPTION_CHECK_TYPE.Boolean },
+        { name: "loop", type: AE_OPTION_CHECK_TYPE.Boolean },
+        { name: "cleanOnRoomEnd", type: AE_OPTION_CHECK_TYPE.Boolean }
     ])) {
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogError(_options, "is not valid");
@@ -385,7 +385,7 @@ function AudioEngineDefineGameSound(_gameSoundIndex, _asset, _options = {}){
 /// @return {Undefined}
 function AudioEngineDefineGameSoundArray(_gameSoundIndex, _assets, _options = {}){
 
-    static _system = __AudioEngineSystem();
+    var _system = __AudioEngineSystem();
     static _defaultOptions = new AudioEngineDefineGameSoundOptions();
 
     if(_system.initialized) {
@@ -394,14 +394,14 @@ function AudioEngineDefineGameSoundArray(_gameSoundIndex, _assets, _options = {}
     }
 
     if(!__AEDefineCheckOptionsValid(_options, [
-        { name: "priority", type: OptionCheckType.Real, minValue: 0, maxValue: 100 },
-        { name: "volume", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "volumeVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitch", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "pitchVariance", type: OptionCheckType.Real, minValue: 0, maxValue: 1 },
-        { name: "spatialized", type: OptionCheckType.Boolean },
-        { name: "loop", type: OptionCheckType.Boolean },
-        { name: "cleanOnRoomEnd", type: OptionCheckType.Boolean }
+        { name: "priority", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 100 },
+        { name: "volume", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 1 },
+        { name: "volumeVariance", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0, maxValue: 1 },
+        { name: "pitch", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0 },
+        { name: "pitchVariance", type: AE_OPTION_CHECK_TYPE.Real, minValue: 0 },
+        { name: "spatialized", type: AE_OPTION_CHECK_TYPE.Boolean },
+        { name: "loop", type: AE_OPTION_CHECK_TYPE.Boolean },
+        { name: "cleanOnRoomEnd", type: AE_OPTION_CHECK_TYPE.Boolean }
     ])) {
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogError(_options, "is not valid");
@@ -448,7 +448,7 @@ function AudioEngineDefineGameSoundArray(_gameSoundIndex, _assets, _options = {}
     }
 }
 
-enum OptionCheckType {
+enum AE_OPTION_CHECK_TYPE {
     Real = 0,
     Boolean = 1,
     String = 2
@@ -457,7 +457,7 @@ enum OptionCheckType {
 /// @desc Option to check
 /// @private
 /// @param {String} _name Name of the option
-/// @param {Enum.OptionCheckType} _type Type of the option
+/// @param {Enum.AE_OPTION_CHECK_TYPE} _type Type of the option
 /// @param {Real} [_maxValue] Maximum value (for Real type)
 /// @param {Real} [_minValue] Minimum value (for Real type)
 function __AEDefineOptionCheck(_name, _type, _maxValue = 1, _minValue = 0) constructor {
@@ -489,34 +489,34 @@ function __AEDefineCheckOptionsValid(_options, _list) {
 
             var _foundOption = __AESystemFindInArray(_list, "name", _optionKey);
 
-            if(!_foundOption) {
+            if(is_undefined(_foundOption)) {
                 __AELogWarning(_optionKey, "is not a valid option");
                 _errors = true;
             } else {
 
                 switch(_foundOption.type) {
-                    case OptionCheckType.Boolean:
+                    case AE_OPTION_CHECK_TYPE.Boolean:
                         if(!is_bool(_option)) {
                             _errors = true;
                             __AELogWarning(_optionKey, "is not a valid boolean value");
                         }
                         break;
-                    case OptionCheckType.String:
+                    case AE_OPTION_CHECK_TYPE.String:
                         if(!is_string(_option)) {
                             _errors = true;
                             __AELogWarning(_optionKey, "is not a valid string value");
                         }
                         break;
-                    case OptionCheckType.Real:
-                        if(!is_real(_option)) {
+                    case AE_OPTION_CHECK_TYPE.Real:
+                        if(!is_numeric(_option)) {
                             _errors = true;
-                            __AELogWarning(_optionKey, "is not a valid real value");
+                            __AELogWarning(_optionKey, "is not a valid numeric value");
                         }
-                        if(_option < _foundOption.minValue) {
+                        if(_foundOption[$ "minValue"] != undefined && _option < _foundOption.minValue) {
                             _errors = true;
                             __AELogWarning(_optionKey, "is less than minimum value of", _foundOption.minValue);
                         }
-                        if(_option > _foundOption.maxValue) {
+                        if(_foundOption[$ "maxValue"] != undefined && _option > _foundOption.maxValue) {
                             _errors = true;
                             __AELogWarning(_optionKey, "is greater than maximum value of", _foundOption.maxValue);
                         }
@@ -559,29 +559,21 @@ function __AEDefineCheckAssetValid(_asset) {
             return __AEDefineCheckAssetStreamValid(_asset);
         }
 
-        if(!is_handle(_asset)) {
-            // Feather ignore once GM1019 Ignore invalid type error
-            __AELogWarning(_asset, "is not a handle");
-            return false;
-        }
-
-        if(!audio_exists(_asset)) {
-            // Feather ignore once GM1019 Ignore invalid type error
-            __AELogWarning(_asset, "is not a audio asset");
-            return false;
-        }
+		if(!__AESystemAudioExists(_asset)) {
+		    // Feather ignore once GM1019 Ignore invalid type error
+		    __AELogWarning(_asset, "is not a audio asset");
+		    return false;
+		}
 
         if(audio_get_type(_asset) != 0) {
-
-            audio_destroy_stream(_asset);
-
             // Feather ignore once GM1019 Ignore invalid type error
             __AELogWarning(_asset, "is not a audio asset");
             return false;
         }
-
+		
         return true;
     } catch(_exception) {
+				
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogWarning(_asset, "Asset validation failed:", _exception.message);
 
@@ -595,7 +587,7 @@ function __AEDefineCheckAssetValid(_asset) {
 /// @return {Bool} True if valid, false otherwise
 function __AEDefineCheckAssetStreamValid(_asset) {
 
-    var _cleanupStream;
+    var _cleanupStream = undefined;
 
     try {
 
@@ -611,18 +603,7 @@ function __AEDefineCheckAssetStreamValid(_asset) {
 
         _cleanupStream = audio_create_stream(_asset);
 
-        if(!is_handle(_cleanupStream)) {
-
-            audio_destroy_stream(_cleanupStream);
-
-            // Feather ignore once GM1019 Ignore invalid type error
-            __AELogWarning(_asset, "stream is not a handle");
-            return false;
-        }
-
-        if(!audio_exists(_cleanupStream)) {
-
-            audio_destroy_stream(_cleanupStream);
+        if(!__AESystemAudioExists(_cleanupStream)) {
 
             // Feather ignore once GM1019 Ignore invalid type error
             __AELogWarning(_asset, "stream is not a audio asset");
@@ -643,9 +624,9 @@ function __AEDefineCheckAssetStreamValid(_asset) {
         return true;
     } catch(_exception) {
 
-        if(_cleanupStream != undefined) {
-            audio_destroy_stream(_cleanupStream);
-        }
+		if(__AESystemAudioExists(_cleanupStream)) {
+		    audio_destroy_stream(_cleanupStream);
+		}
 
         // Feather ignore once GM1019 Ignore invalid type error
         __AELogWarning(_asset, "Stream Asset validation failed:", _exception.message);
