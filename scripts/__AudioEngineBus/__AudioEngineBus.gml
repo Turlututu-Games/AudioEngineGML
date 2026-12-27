@@ -26,11 +26,11 @@ function __AEBus(_emitter, _bus, _volume, _category, _cleanOnRoomEnd, _type) con
 function __AEBusSetListenerPosition(_x, _y, _z = 0) {
     static _system = __AudioEngineSystem();
 
-    audio_listener_position(_x, _y, _z);
+    audio_listener_position(_x, _y, _z - __AUDIOENGINE_LISTENER_DEPTH);
 
-    _system.position.x = _x;
-    _system.position.y = _y;
-    _system.position.z = _z;
+    _system.position.posX = _x;
+    _system.position.posY = _y;
+    _system.position.posZ = _z;
 
     var _busNames = struct_get_names(_system.bus);
 
@@ -99,7 +99,7 @@ function __AEBusGet(_busType, _busCategory, _cleanOnRoomEnd = false) {
         _busType == __AUDIOENGINE_PREFIX_UI ||
         _busType == __AUDIOENGINE_PREFIX_STATIC_GAME
     ) {
-        audio_emitter_position(_system.bus[$ _busName].emitter, _system.position.x, _system.position.y, _system.position.z);
+        audio_emitter_position(_system.bus[$ _busName].emitter, _system.position.posX, _system.position.posY, _system.position.posZ);
     }
 
     return _system.bus[$ _busName];

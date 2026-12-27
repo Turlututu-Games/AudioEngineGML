@@ -8,6 +8,8 @@
 #macro __AUDIOENGINE_PREFIX_STATIC_GAME            "static"
 #macro __AUDIOENGINE_PREFIX_SPATIALIZED_GAME    "spatial"
 
+#macro __AUDIOENGINE_LISTENER_DEPTH 300
+
 // If true, volume calculation will be added in verbose logs
 #macro __AUDIOENGINE_DEBUG_VOLUME false
 
@@ -317,7 +319,7 @@ function __AESystem(_volumes = new __AESystemVolumes(), _streams = {}, _playing 
 
     initialized = false;
 
-    audio_listener_position(_position.x, _position.y, _position.z);
+    audio_listener_position(_position.x, _position.y, _position.z - __AUDIOENGINE_LISTENER_DEPTH);
 
     // Fix default inverted stereo
     audio_listener_orientation(0, 0, 1000, 0, -1 ,0);
