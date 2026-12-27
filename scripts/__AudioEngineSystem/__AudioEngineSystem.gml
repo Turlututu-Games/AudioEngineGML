@@ -290,9 +290,9 @@ function __AESystemLibrary(_music = {}, _ui = {}, _game = {} ) constructor {
 /// @param {Real} [_y] Y position
 /// @param {Real} [_z] Z position
 function __AESystemPosition(_x = 0, _y = 0, _z = 0 ) constructor {
-    x = _x;
-    y = _y;
-    z = _z;
+    posX = _x;
+    posY = _y;
+    posZ = _z;
 }
 
 /// @desc System
@@ -319,7 +319,7 @@ function __AESystem(_volumes = new __AESystemVolumes(), _streams = {}, _playing 
 
     initialized = false;
 
-    audio_listener_position(_position.x, _position.y, _position.z - __AUDIOENGINE_LISTENER_DEPTH);
+    audio_listener_position(_position.posX, _position.posY, _position.posZ - __AUDIOENGINE_LISTENER_DEPTH);
 
     // Fix default inverted stereo
     audio_listener_orientation(0, 0, 1000, 0, -1 ,0);
