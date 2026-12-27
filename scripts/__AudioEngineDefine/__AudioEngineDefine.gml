@@ -18,7 +18,7 @@ function AudioEngineDefineMusicOptions(_priority = 1, _volume = 1) constructor {
 /// @return {Undefined}
 function AudioEngineDefineMusic(_musicIndex, _asset, _options = {}){
 
-    static _system = __AudioEngineSystem();
+    var _system = __AudioEngineSystem();
     static _defaultOptions = new AudioEngineDefineMusicOptions();
 
     if(_system.initialized) {
@@ -88,7 +88,7 @@ function AudioEngineDefineMultiTrackOptions(_priority = 1) constructor {
 /// @return {Undefined}
 function AudioEngineDefineMultiTrackMusic(_musicIndex, _tracks, _options = {}){
 
-    static _system = __AudioEngineSystem();
+    var _system = __AudioEngineSystem();
     static _defaultOptions = new AudioEngineDefineMultiTrackOptions();
 
     if(_system.initialized) {
@@ -176,7 +176,7 @@ function AudioEngineDefineUISoundOptions(_priority = 1, _volume = 1, _volumeVari
 /// @return {Undefined}
 function AudioEngineDefineUISound(_uiSoundIndex, _asset, _options = {}){
 
-    static _system = __AudioEngineSystem();
+    var _system = __AudioEngineSystem();
     static _defaultOptions = new AudioEngineDefineUISoundOptions();
 
     if(_system.initialized) {
@@ -233,7 +233,7 @@ function AudioEngineDefineUISound(_uiSoundIndex, _asset, _options = {}){
 /// @return {Undefined}
 function AudioEngineDefineUISoundArray(_uiSoundIndex, _assets, _options = {}) {
 
-    static _system = __AudioEngineSystem();
+    var _system = __AudioEngineSystem();
     static _defaultOptions = new AudioEngineDefineUISoundOptions();
 
     if(_system.initialized) {
@@ -322,7 +322,7 @@ function AudioEngineDefineGameSoundOptions(_loop = false, _cleanOnRoomEnd = true
 /// @return {Undefined}
 function AudioEngineDefineGameSound(_gameSoundIndex, _asset, _options = {}){
 
-    static _system = __AudioEngineSystem();
+    var _system = __AudioEngineSystem();
     static _defaultOptions = new AudioEngineDefineGameSoundOptions();
 
     if(_system.initialized) {
@@ -385,7 +385,7 @@ function AudioEngineDefineGameSound(_gameSoundIndex, _asset, _options = {}){
 /// @return {Undefined}
 function AudioEngineDefineGameSoundArray(_gameSoundIndex, _assets, _options = {}){
 
-    static _system = __AudioEngineSystem();
+    var _system = __AudioEngineSystem();
     static _defaultOptions = new AudioEngineDefineGameSoundOptions();
 
     if(_system.initialized) {
