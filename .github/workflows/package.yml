@@ -39,30 +39,15 @@ jobs:
           key: ${{ runner.os }}-gmcache-${{ hashFiles('gm-options.json') }}-${{ matrix.target }}
 
       # ffmpeg is needed for linux: https://github.com/YoYoGames/GameMaker-Bugs/issues/4977
-      # ffmpeg is needed for linux: https://github.com/YoYoGames/GameMaker-Bugs/issues/4977
-      - name: Load cached FFmpeg
+      # Installed from the Ubuntu archive: the static build host can serve an HTML page to CI runners instead of the archive
+      - name: Install FFmpeg
         if: ${{ runner.os == 'Linux' }}
-        id: cache-ffmpeg
-        uses: actions/cache@v6
-        with:
-          path: ~/.local/share/ffmpeg-bin
-          key: ${{ runner.os }}-ffmpeg-6.0.1
-
-      - name: Install FFmpeg if not cached
-        if: ${{ runner.os == 'Linux' && steps.cache-ffmpeg.outputs.cache-hit != 'true' }}
         run: |
-          VERSION=6.0.1
-          RELEASE_NAME=ffmpeg-${VERSION}-amd64-static
-          mkdir -p ~/.local/share/ffmpeg-bin
-          wget --timeout=8 --tries=10 https://www.johnvansickle.com/ffmpeg/old-releases/${RELEASE_NAME}.tar.xz
-          tar -xf ${RELEASE_NAME}.tar.xz
-          mv ${RELEASE_NAME}/ffmpeg ${RELEASE_NAME}/ffprobe ~/.local/share/ffmpeg-bin/
-          rm -rf ${RELEASE_NAME} ${RELEASE_NAME}.tar.xz
-
-      # Make sure the cached binaries are available to subsequent steps
-      - name: Add FFmpeg to PATH
-        if: ${{ runner.os == 'Linux' }}
-        run: echo "$HOME/.local/share/ffmpeg-bin" >> $GITHUB_PATH
+          if ! command -v ffmpeg > /dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | head -n 1
 
       # You can create an access token at https://gamemaker.io/en/account/access-keys
       # Then, in github, set a Repository Secret named GAMEMAKER_PAT with that value
