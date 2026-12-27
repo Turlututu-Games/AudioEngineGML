@@ -1,5 +1,5 @@
 {
-  "$GMMainOptions":"v4",
+  "$GMMainOptions":"v5",
   "%Name":"Main",
   "name":"Main",
   "option_allow_instance_change":false,
@@ -14,9 +14,10 @@
   "option_legacy_json_parsing":false,
   "option_legacy_number_conversion":false,
   "option_legacy_other_behaviour":false,
+  "option_legacy_primitive_drawing":true,
   "option_mips_for_3d_textures":false,
   "option_remove_unused_assets":true,
-  "option_sci_usesci":false,
+  "option_sci_usesci":true,
   "option_spine_licence":false,
   "option_steam_app_id":"0",
   "option_template_description":null,
