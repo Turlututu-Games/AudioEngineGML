@@ -70,7 +70,7 @@ Set an effect to a game static category
 
 |Name | Datatype | Purpose |
 |---|---|---|
-| _ref | Id.Sound,Struct.__AESystemPlaying | Sound reference |
+| _ref | Id.Sound,Struct.__AESystemPlaying,Undefined | Sound reference. Does nothing if undefined |
 
 Pause a game sound
 
@@ -151,7 +151,7 @@ Pause all game static sounds from a category
 
 #### **Description**
 
-**Returns:** Struct.__AESystemPlaying - Sound reference
+**Returns:** Struct.__AESystemPlaying,Undefined - Sound reference, or `undefined` if the sound could not be played
 
 |Name | Datatype | Purpose |
 |---|---|---|
@@ -175,7 +175,7 @@ Play a game sound
 
 #### **Description**
 
-**Returns:** Struct.__AESystemPlaying - Sound reference
+**Returns:** Struct.__AESystemPlaying,Undefined - Sound reference, or `undefined` if the sound could not be played
 
 |Name | Datatype | Purpose |
 |---|---|---|
@@ -187,7 +187,7 @@ Play a game sound
 | [_pitchOffset] | Real | Optional offset for the pitch |
 | [_effects] | Array<Struct.AudioEffect>,Struct.AudioEffect | Default effet or array of effects to apply to the sound |
 
-Play a spatialized game sound at a position. Position do nothing for non-spatialized sounds
+Play a spatialized game sound at a position. Position do nothing for non-spatialized sounds, which play on the main category
 
 <!-- tabs:end -->
 
@@ -202,7 +202,7 @@ Play a spatialized game sound at a position. Position do nothing for non-spatial
 
 #### **Description**
 
-**Returns:** Struct.__AESystemPlaying - Sound reference
+**Returns:** Struct.__AESystemPlaying,Undefined - Sound reference, or `undefined` if the sound could not be played
 
 |Name | Datatype | Purpose |
 |---|---|---|
@@ -213,7 +213,7 @@ Play a spatialized game sound at a position. Position do nothing for non-spatial
 | [_pitchOffset] | Real | Optional offset for the pitch |
 | [_effects] | Array<Struct.AudioEffect>,Struct.AudioEffect | Default effet or array of effects to apply to the sound |
 
-Play a spatialized game sound at a position. Position do nothing for non-spatialized sounds
+Play a spatialized game sound at a position. Position do nothing for non-spatialized sounds, which play on the main category
 
 <!-- tabs:end -->
 
@@ -230,7 +230,7 @@ Play a spatialized game sound at a position. Position do nothing for non-spatial
 
 |Name | Datatype | Purpose |
 |---|---|---|
-| _ref | Id.Sound,Struct.__AESystemPlaying | Sound reference |
+| _ref | Id.Sound,Struct.__AESystemPlaying,Undefined | Sound reference. Does nothing if undefined |
 | _x | Real | X position |
 | _y | Real | Y position |
 | [_z] | Real | Z position. Default to 0 |
@@ -252,7 +252,7 @@ Change the position of an emitter
 
 |Name | Datatype | Purpose |
 |---|---|---|
-| _ref | Id.Sound,Struct.__AESystemPlaying | Sound reference |
+| _ref | Id.Sound,Struct.__AESystemPlaying,Undefined | Sound reference. Does nothing if undefined |
 | _instance | Id.Instance,Asset.GMObject | Object instance used to get the position |
 | [_z] | Real | Z position. Default to 0 |
 
@@ -273,7 +273,7 @@ Change the position of an emitter to match an object
 
 |Name | Datatype | Purpose |
 |---|---|---|
-| _ref | Id.Sound,Struct.__AESystemPlaying | Sound reference |
+| _ref | Id.Sound,Struct.__AESystemPlaying,Undefined | Sound reference. Does nothing if undefined |
 
 Resume a game sound
 
@@ -435,7 +435,7 @@ Get the music volume for a category
 
 |Name | Datatype | Purpose |
 |---|---|---|
-| _ref | Id.Sound,Struct.__AESystemPlaying | Sound reference |
+| _ref | Id.Sound,Struct.__AESystemPlaying,Undefined | Sound reference. Does nothing if undefined |
 
 Stop a game sound
 

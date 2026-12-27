@@ -91,7 +91,7 @@ Get the music volume for a category
 
 |Name | Datatype | Purpose |
 |---|---|---|
-| _ref | Id.Sound,Struct.__AESystemPlaying | Sound reference |
+| _ref | Id.Sound,Struct.__AESystemPlaying,Undefined | Sound reference. Does nothing if undefined |
 
 Pause a ui sound
 
@@ -142,7 +142,7 @@ Pause all ui sounds from a category
 
 #### **Description**
 
-**Returns:** Struct.__AESystemPlaying - Sound reference
+**Returns:** Struct.__AESystemPlaying,Undefined - Sound reference, or `undefined` if the sound could not be played
 
 |Name | Datatype | Purpose |
 |---|---|---|
@@ -168,7 +168,7 @@ Play a ui sound
 
 |Name | Datatype | Purpose |
 |---|---|---|
-| _ref | Id.Sound,Struct.__AESystemPlaying | Sound reference |
+| _ref | Id.Sound,Struct.__AESystemPlaying,Undefined | Sound reference. Does nothing if undefined |
 
 Resume a ui sound
 
@@ -260,7 +260,7 @@ Set the global music volume
 
 |Name | Datatype | Purpose |
 |---|---|---|
-| _ref | Id.Sound,Struct.__AESystemPlaying | Sound reference |
+| _ref | Id.Sound,Struct.__AESystemPlaying,Undefined | Sound reference. Does nothing if undefined |
 
 Stop a ui sound
 

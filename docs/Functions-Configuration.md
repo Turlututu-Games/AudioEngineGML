@@ -73,7 +73,7 @@ Define a Game sound
 | [_priority] | Real | Sound Priority |
 | [_volume] | Real | Initial volume |
 | [_volumeVariance] | Real | Random volume variance |
-| [_pitch] | Real | Initial pitch |
+| [_pitch] | Real | Initial pitch. No upper limit |
 | [_pitchVariance] | Real | Random pitch variance |
 
 Options for a Game sound
@@ -246,7 +246,7 @@ Define a UI sound
 | [_priority] | Real | Sound Priority |
 | [_volume] | Real | Initial volume |
 | [_volumeVariance] | Real | Random volume variance |
-| [_pitch] | Real | Initial pitch |
+| [_pitch] | Real | Initial pitch. No upper limit |
 | [_pitchVariance] | Real | Random pitch variance |
 
 Options for a UI sound

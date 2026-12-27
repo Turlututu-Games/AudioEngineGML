@@ -8,6 +8,8 @@ On GameMaker Asset Browser, open the `AudioEngine` folder, then `Config`, and op
 
 On this file, you need to configure all the identifiers for you project
 
+The enums ship with one placeholder member each (`MAIN_MUSIC`, `MAIN_MOOD`, `MAIN_UI_SOUND`, `MAIN_GAME_SOUND`), because GameMaker can reject empty enums. You can rename or replace them with your own identifiers, as long as each enum keeps at least one member
+
 example:
 ```gml
 enum AE_CATEGORIES {
@@ -104,6 +106,12 @@ The macro `__AUDIOENGINE_MUSIC_DEFAULT_FADE` can be used to configure the defaul
 
 The macro `__AUDIOENGINE_DEBUG_CHECK_STREAM` can be used to check if streamed files exists. This check can be heavy, so the function is disabled by default. If enabled, it will be checked when the game is run from GameMaker only
 
+The macro `__AUDIOENGINE_LISTENER_DEPTH` (default `300`, defined in `AudioEngine/(System)/__AudioEngineSystem`) sets the stereo width of spatialized sounds. The listener is placed this distance behind the plane of the emitters, so a sound is panned according to its horizontal distance from the listener: centred when it is right in front, and gradually more to one side as it moves away. Lower values give a stronger stereo effect, higher values a softer one. Distances to the listener include this depth, so if your game sets a falloff model with `audio_falloff_set_model`, take it into account in your falloff distances.
+
+> **Note:** on HTML5, sound assets are plain numbers instead of handles, so the asset validation run by the define functions cannot tell a sound from another kind of asset with the same index (for example a sprite). A wrong asset can pass validation on HTML5, while it is rejected on other targets. Check your definitions on a desktop target.
+
+If a sound cannot be played (invalid asset or stream, or playback failed to start), the play functions log an error and return `undefined` instead of a sound reference. Every function that takes a sound reference (stop, pause, resume, position) accepts `undefined` and does nothing.
+
 4. Logging
 
 By default, the library will display error-level logs when run in executable mode, and warning when run from GameMaker
@@ -124,6 +132,10 @@ Log targets can be :
 - Custom
 
 In custom mode, you'll need to configure callback for errors, warnings and verbose
+
+When no target is configured, the library checks which logging tool is installed: Snitch is used if its `Snitch` function exists, then Turlututu if `writeInfoLog` exists, otherwise the internal logger.
+
+If you select the Snitch or Turlututu target and the corresponding functions are not in your project, the library falls back to the internal logger and logs a warning, instead of crashing.
 
 The logger configuration can be called from everywhere, but I suggest to add it on top of the `AudioEngineConfig` function
 
