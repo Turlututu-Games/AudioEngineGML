@@ -4,6 +4,10 @@ All notable changes to AudioEngineGML are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+Tested with GameMaker LTS 2026.1.1 (IDE `2026.1.1.34`, runtime `2026.1.1.30`).
+
 ## [2.0.0]
 
 Migration to **GameMaker LTS 2026** (GMS2 runtime). This release drops support for older GameMaker versions: projects still on 2024.14 or LTS 2022 should stay on `1.0.0`.
